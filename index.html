@@ -200,6 +200,48 @@ resize: vertical;
 #order-form select:focus {
 outline: 1px solid #a65f45;
 }
+
+.checkout {
+background: var(--terracotta);
+color: white;
+border: none;
+padding: 13px 20px;
+width: 100%;
+margin-top: 15px;
+font-family: Georgia, serif;
+font-size: 15px;
+cursor: pointer;
+}
+}
+
+#order-form label {
+font-size: 14px;
+font-weight: bold;
+}
+
+#order-form input,
+#order-form textarea,
+#order-form select {
+width: 100%;
+padding: 12px;
+border: 1px solid #ddcbbb;
+background: #fffdf9;
+color: #633b2d;
+font-family: Georgia, serif;
+font-size: 14px;
+border-radius: 3px;
+}
+
+#order-form textarea {
+min-height: 90px;
+resize: vertical;
+}
+
+#order-form input:focus,
+#order-form textarea:focus,
+#order-form select:focus {
+outline: 1px solid #a65f45;
+}
 background: var(--terracotta);
 color: white;
 border: none;
@@ -334,7 +376,7 @@ CONFIRM MY ORDER
 <h3>E04</h3>
 <p class="price">Price: 190 Taka</p>
 <p class="status">Available</p>
-<button class="add-cart" onclick="addToCart('E04', 180)">ADD TO CART</button>
+<button class="add-cart" onclick="addToCart('E04', 190)">ADD TO CART</button>
 
 </div>
 </section>

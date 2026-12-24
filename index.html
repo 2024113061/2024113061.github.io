@@ -311,21 +311,24 @@ CONFIRM MY ORDER
 <p class="price">Price: 180 Taka</p>
 <p class="status"> Availabile</p>
 <button class="add-cart" onclick="addToCart('E01', 180)">ADD TO CART</button>
-
+</div>
+  
 <div class="product">
 <img src="images/IMG_0071.jpg" alt="MehulE02">
 <h3>E02</h3>
 <p class="price">Price: 200 Taka</p>
 <p class="status">Available</p>
 <button class="add-cart" onclick="addToCart('E02', 200)">ADD TO CART</button>
-
+</div>
+  
 <div class="product">
 <img src="images/IMG_0075.jpg" alt="MehulE03">
 <h3>E03</h3>
 <p class="price">Price: 180 Taka</p>
 <p class="status">Availabile</p>
 <button class="add-cart" onclick="addToCart('E03', 180)">ADD TO CART</button>
-
+</div>
+  
 <div class="product">
 <img src="images/IMG_0077.jpg" alt="MehulE04">
 <h3>E04</h3>
@@ -364,6 +367,7 @@ CONFIRM MY ORDER
 <p>© Mehul Jewellery</p>
 </footer>
 <script>
+
 let cart = [];
 
 function addToCart(name, price) {
@@ -403,12 +407,11 @@ cartItems.innerHTML += `
 <strong>${item.name}</strong>
 <p>৳${item.price} × ${item.quantity}</p>
 </div>
-
 <div class="cart-controls">
-<button onclick="changeQuantity(${index}, -1)">−</button>
+<button type="button" onclick="changeQuantity(${index}, -1)">−</button>
 ${item.quantity}
-<button onclick="changeQuantity(${index}, 1)">+</button>
-<button onclick="removeItem(${index})">Remove</button>
+<button type="button" onclick="changeQuantity(${index}, 1)">+</button>
+<button type="button" onclick="removeItem(${index})">Remove</button>
 </div>
 </div>
 `;
@@ -432,8 +435,7 @@ cart.splice(index, 1);
 renderCart();
 }
 
-
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzR3kN2WD_xTPPcdY7p_o2gSpYsB5b1KzLdJxCXN9lOaqkdiI0Os9OSFRkC__nehd4i/exec"; // Paste your Google Apps Script Web App URL between the quotation marks.
+const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
 
 document.getElementById("order-form").addEventListener("submit", async function(event) {
 event.preventDefault();
@@ -447,14 +449,12 @@ const button = this.querySelector(".checkout");
 button.disabled = true;
 button.textContent = "PROCESSING...";
 
-const area = document.getElementById("delivery-area").value;
-
 const payload = {
 name: document.getElementById("customer-name").value.trim(),
 email: document.getElementById("customer-email").value.trim(),
 phone: document.getElementById("customer-phone").value.trim(),
 address: document.getElementById("customer-address").value.trim(),
-area: area,
+area: document.getElementById("delivery-area").value,
 products: cart,
 productTotal: cart.reduce(
 (sum, item) => sum + item.price * item.quantity, 0
@@ -462,10 +462,6 @@ productTotal: cart.reduce(
 };
 
 try {
-if (!SCRIPT_URL) {
-throw new Error("Please add your Google Apps Script URL first.");
-}
-
 const response = await fetch(SCRIPT_URL, {
 method: "POST",
 body: JSON.stringify(payload)
@@ -477,43 +473,19 @@ if (!result.success) {
 throw new Error(result.error || "Order could not be placed.");
 }
 
-alert("Thank you! Your order " + result.orderId +
-" has been received. Payment: Cash on Delivery.");
+alert("Your order " + result.orderId + " has been received. Payment: Cash on Delivery.");
 
 cart = [];
 renderCart();
-document.getElementById("order-form").reset();
+this.reset();
 
 } catch (error) {
-alert("We couldn't verify your order submission. Please try again. " +
-error.message);
+alert("We couldn't verify your order submission. Please try again. " + error.message);
 } finally {
 button.disabled = false;
 button.textContent = "CONFIRM MY ORDER";
 }
 });
-
-let message = "Hello Mehul! I want to order:\n\n";
-
-cart.forEach(item => {
-message += item.name + " - " + item.quantity +
-" × ৳" + item.price + "\n";
-});
-
-message += "\nTotal: ৳" +
-cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-
-if (navigator.clipboard) {
-navigator.clipboard.writeText(message).then(() => {
-alert("Order details copied! Paste them in your Instagram DM.");
-window.open("https://ig.me/m/mehul_bd", "_blank");
-}).catch(() => {
-prompt("Copy your order details:", message);
-});
-} else {
-prompt("Copy your order details:", message);
-}
-}
 </script>
 </body>
 </html>

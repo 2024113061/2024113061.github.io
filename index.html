@@ -165,6 +165,41 @@ margin-top: 20px;
 }
 
 .checkout {
+#order-form {
+display: flex;
+flex-direction: column;
+gap: 12px;
+margin-top: 20px;
+}
+
+#order-form label {
+font-size: 14px;
+font-weight: bold;
+}
+
+#order-form input,
+#order-form textarea,
+#order-form select {
+width: 100%;
+padding: 12px;
+border: 1px solid #ddcbbb;
+background: #fffdf9;
+color: #633b2d;
+font-family: Georgia, serif;
+font-size: 14px;
+border-radius: 3px;
+}
+
+#order-form textarea {
+min-height: 90px;
+resize: vertical;
+}
+
+#order-form input:focus,
+#order-form textarea:focus,
+#order-form select:focus {
+outline: 1px solid #a65f45;
+}
 background: var(--terracotta);
 color: white;
 border: none;
@@ -230,9 +265,40 @@ line-height: 2;
 Total: ৳<span id="cart-total">0</span>
 </div>
 
-<button class="checkout" onclick="checkout()">
-PLACE ORDER
+<h3>Delivery Information</h3>
+
+<form id="order-form">
+
+<label>Full Name</label>
+<input type="text" id="customer-name" required
+placeholder="Enter your full name">
+
+<label>Email Address</label>
+<input type="email" id="customer-email" required
+placeholder="Enter your email">
+
+<label>Mobile Number</label>
+<input type="tel" id="customer-phone" required
+placeholder="01XXXXXXXXX">
+
+<label>Full Delivery Address</label>
+<textarea id="customer-address" required
+placeholder="House, Road, Area, District"></textarea>
+
+<label>Delivery Area</label>
+<select id="delivery-area" required>
+<option value="">Select your delivery area</option>
+<option value="Inside Dhaka">Inside Dhaka — ৳70</option>
+<option value="Outside Dhaka">Outside Dhaka — ৳140</option>
+</select>
+
+<p>Payment Method: Cash on Delivery</p>
+
+<button class="checkout" type="submit">
+CONFIRM MY ORDER
 </button>
+
+</form>
 </div>
 </section>
 <section class="section" id="earrings">
@@ -366,11 +432,66 @@ cart.splice(index, 1);
 renderCart();
 }
 
-function checkout() {
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzR3kN2WD_xTPPcdY7p_o2gSpYsB5b1KzLdJxCXN9lOaqkdiI0Os9OSFRkC__nehd4i/exec"; // Paste your Google Apps Script Web App URL between the quotation marks.
+
+document.getElementById("order-form").addEventListener("submit", async function(event) {
+event.preventDefault();
+
 if (cart.length === 0) {
 alert("Your cart is empty!");
 return;
 }
+
+const button = this.querySelector(".checkout");
+button.disabled = true;
+button.textContent = "PROCESSING...";
+
+const area = document.getElementById("delivery-area").value;
+
+const payload = {
+name: document.getElementById("customer-name").value.trim(),
+email: document.getElementById("customer-email").value.trim(),
+phone: document.getElementById("customer-phone").value.trim(),
+address: document.getElementById("customer-address").value.trim(),
+area: area,
+products: cart,
+productTotal: cart.reduce(
+(sum, item) => sum + item.price * item.quantity, 0
+)
+};
+
+try {
+if (!SCRIPT_URL) {
+throw new Error("Please add your Google Apps Script URL first.");
+}
+
+const response = await fetch(SCRIPT_URL, {
+method: "POST",
+body: JSON.stringify(payload)
+});
+
+const result = await response.json();
+
+if (!result.success) {
+throw new Error(result.error || "Order could not be placed.");
+}
+
+alert("Thank you! Your order " + result.orderId +
+" has been received. Payment: Cash on Delivery.");
+
+cart = [];
+renderCart();
+document.getElementById("order-form").reset();
+
+} catch (error) {
+alert("We couldn't verify your order submission. Please try again. " +
+error.message);
+} finally {
+button.disabled = false;
+button.textContent = "CONFIRM MY ORDER";
+}
+});
 
 let message = "Hello Mehul! I want to order:\n\n";
 

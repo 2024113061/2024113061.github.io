@@ -4,403 +4,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mehul Jewellery</title>
+<title>Mehul | মেহুল</title>
 
 <style>
 :root {
-  --cream: #fffaf3;
-  --brown: #29221e;
-  --terracotta: #a65d43;
-  --soft: #f4e8dc;
+  --cream: #f5eddf;
+  --paper: #e9dcc7;
+  --brown: #4b3024;
+  --dark: #302017;
+  --terracotta: #a45135;
+  --olive: #666342;
+  --gold: #b18b52;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   background: var(--cream);
-  color: var(--brown);
-  font-family: Arial, sans-serif;
+  color: var(--dark);
+  font-family: Georgia, serif;
 }
 
-/* HEADER */
-
 header {
+  background:
+    linear-gradient(rgba(54,34,24,.88),rgba(54,34,24,.88)),
+    repeating-linear-gradient(45deg,#76513a 0 2px,#503522 2px 5px);
+  color: var(--cream);
   text-align: center;
-  padding: 25px 12px 18px;
+  padding: 34px 15px 25px;
+  border-bottom: 5px solid var(--gold);
 }
 
 .logo {
-  font-family: Georgia, serif;
-  font-size: 37px;
+  font-size: 43px;
   letter-spacing: 3px;
   margin: 0;
-  color: var(--terracotta);
 }
 
-.subtitle {
-  font-size: 11px;
-  letter-spacing: 4px;
-  margin-top: 7px;
+.bengali {
+  font-size: 22px;
+  margin: 5px 0;
+  color: #e8cda0;
 }
 
-/* DISCOUNT */
+.tagline {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #e5d5bd;
+}
 
-.discount {
-  background: #29221e;
+.promo {
+  background: var(--terracotta);
   color: white;
   text-align: center;
-  padding: 13px 8px;
-  font-size: 13px;
+  padding: 12px;
+  font-size: 14px;
   letter-spacing: 1px;
 }
 
-.discount strong {
-  color: #f3cba9;
-}
-
-/* NAVIGATION */
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  padding: 16px 8px;
-  position: sticky;
-  top: 0;
-  background: var(--cream);
-  z-index: 10;
-  border-bottom: 1px solid #eadbcf;
-}
-
-nav button {
-  background: transparent;
-  border: 1px solid var(--terracotta);
-  color: var(--terracotta);
-  padding: 9px 14px;
-  cursor: pointer;
-  border-radius: 20px;
-  font-size: 12px;
-}
-
-nav button.active,
-nav button:hover {
-  background: var(--terracotta);
-  color: white;
-}
-
-/* HERO */
-
-.hero {
+.intro {
   text-align: center;
-  padding: 30px 15px 20px;
+  padding: 28px 15px 15px;
 }
 
-.hero h2 {
-  font-family: Georgia, serif;
-  font-size: 27px;
-  font-weight: normal;
+.intro h2 {
+  font-size: 25px;
+  margin: 0 0 8px;
+  color: var(--brown);
 }
 
-.hero p {
-  color: #76645b;
+.intro p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.pattern {
+  text-align: center;
+  color: var(--terracotta);
+  letter-spacing: 8px;
+  margin: 15px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px;
+}
+
+.categories button {
+  border: 1px solid var(--brown);
+  background: transparent;
+  color: var(--brown);
+  padding: 10px 15px;
+  font-family: inherit;
   font-size: 13px;
+  cursor: pointer;
+  border-radius: 2px;
 }
 
-/* PRODUCTS */
-
-.section {
-  padding: 15px 13px 35px;
+.categories button.active,
+.categories button:hover {
+  background: var(--brown);
+  color: var(--cream);
 }
 
 .section-title {
   text-align: center;
-  font-family: Georgia, serif;
-  font-size: 25px;
-  font-weight: normal;
-  margin: 20px 0 25px;
+  color: var(--brown);
+  font-size: 24px;
+  margin: 25px 0;
 }
 
 .products {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 17px;
+  padding: 12px;
   max-width: 950px;
   margin: auto;
 }
 
 .product {
-  background: white;
-  border: 1px solid #eee3d9;
-  overflow: hidden;
+  background: #fffaf1;
+  padding: 9px;
+  border: 1px solid #d9c6a9;
+  box-shadow: 0 3px 12px #563a2410;
+  text-align: center;
 }
 
-.image-wrap {
+.photo-wrap {
   position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1.15;
+  background: #e8dcc9;
   overflow: hidden;
-  background: #f5eee8;
-  cursor: zoom-in;
+  aspect-ratio: 1 / 1;
 }
 
-.image-wrap img {
+.product-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.3s ease;
+  cursor: zoom-in;
 }
 
-.image-wrap:hover img {
-  transform: scale(1.04);
-}
-
-/* SOLD OUT LABEL */
-
-.sold-out {
+.sold-label {
   position: absolute;
-  top: 0;
+  top: 12px;
   left: 0;
-  width: 100%;
   background: #000;
   color: white;
-  text-align: center;
-  padding: 11px 5px;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.product-info {
-  padding: 12px 9px 14px;
-  text-align: center;
-}
-
-.product-info h3 {
-  font-size: 14px;
-  font-weight: 500;
-  margin: 3px 0 8px;
-}
-
-.product-code {
+  padding: 7px 13px;
+  font-family: Arial, sans-serif;
   font-size: 11px;
-  color: #8c766b;
-  margin-bottom: 8px;
+  letter-spacing: 1px;
+  z-index: 2;
+}
+
+.product h3 {
+  font-size: 15px;
+  margin: 12px 0 6px;
+  color: var(--brown);
+}
+
+.price {
+  margin: 7px 0;
+  font-size: 14px;
 }
 
 .old-price {
   text-decoration: line-through;
-  color: #a59a93;
-  font-size: 12px;
+  color: #9c8974;
   margin-right: 5px;
 }
 
 .new-price {
-  font-size: 16px;
-  font-weight: bold;
   color: var(--terracotta);
+  font-weight: bold;
 }
 
-.add-btn {
-  width: 100%;
-  margin-top: 11px;
-  padding: 10px 5px;
-  background: var(--terracotta);
+.product button,
+.checkout-button,
+.cart-button {
+  background: var(--brown);
   color: white;
   border: none;
+  padding: 10px 13px;
   cursor: pointer;
-  font-size: 12px;
+  font-family: inherit;
+  margin: 6px 0;
 }
 
-.add-btn:disabled {
-  background: #aaa;
+.product button:disabled {
+  background: #777;
   cursor: not-allowed;
 }
 
-/* ZOOM IMAGE POPUP */
-
-.zoom-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.93);
-  z-index: 1000;
-  justify-content: center;
-  align-items: center;
-  padding: 18px;
+.cart-area {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 20px;
+  background: var(--paper);
+  border: 1px solid #cbb99d;
 }
 
-.zoom-modal.show {
-  display: flex;
-}
-
-.zoom-content {
-  position: relative;
-  max-width: 95%;
-  max-height: 90vh;
+.cart-area h2 {
   text-align: center;
-}
-
-.zoom-content img {
-  display: block;
-  max-width: 100%;
-  max-height: 76vh;
-  object-fit: contain;
-  margin: auto;
-  border-radius: 3px;
-}
-
-.zoom-info {
-  color: white;
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.close-zoom {
-  position: fixed;
-  top: 15px;
-  right: 20px;
-  color: white;
-  background: transparent;
-  border: none;
-  font-size: 38px;
-  cursor: pointer;
-  z-index: 1002;
-  line-height: 1;
-}
-
-/* CART */
-
-.cart-section {
-  background: var(--soft);
-  padding: 30px 15px;
-  margin-top: 25px;
-}
-
-.cart-section h2 {
-  text-align: center;
-  font-family: Georgia, serif;
-  font-weight: normal;
-}
-
-.cart-content {
-  max-width: 500px;
-  margin: auto;
+  color: var(--brown);
 }
 
 .cart-item {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid #ddcbbd;
-  font-size: 13px;
   gap: 10px;
-}
-
-.quantity {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.quantity button {
-  border: 1px solid var(--terracotta);
-  background: transparent;
-  padding: 4px 9px;
-  cursor: pointer;
-}
-
-.total {
-  text-align: right;
-  font-weight: bold;
-  font-size: 18px;
-  margin: 20px 0;
-}
-
-/* CHECKOUT */
-
-.checkout {
-  max-width: 500px;
-  margin: 25px auto 0;
-}
-
-.checkout h3 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  text-align: center;
-}
-
-.checkout input,
-.checkout textarea {
-  width: 100%;
-  padding: 13px;
-  margin: 7px 0;
-  border: 1px solid #d8c6b9;
-  background: white;
-  font-size: 13px;
-}
-
-.checkout textarea {
-  min-height: 85px;
-  resize: vertical;
-}
-
-.order-btn {
-  width: 100%;
-  padding: 14px;
-  background: #29221e;
-  color: white;
-  border: none;
-  cursor: pointer;
-  margin-top: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #cbb99d;
   font-size: 14px;
 }
 
-.order-btn:disabled {
-  opacity: 0.6;
-  cursor: wait;
+.cart-item button {
+  border: 0;
+  background: var(--terracotta);
+  color: white;
+  padding: 4px 8px;
+  cursor: pointer;
 }
 
-/* FOOTER */
+.cart-total {
+  text-align: right;
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 18px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #bda98b;
+  background: #fffaf1;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.checkout-button {
+  width: 100%;
+  padding: 14px;
+  background: var(--terracotta);
+  font-size: 15px;
+}
+
+#zoomModal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: rgba(20,12,8,.94);
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+#zoomModal img {
+  max-width: 95vw;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+#closeZoom {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  color: white;
+  font-size: 36px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
 
 footer {
+  background: var(--brown);
+  color: var(--cream);
   text-align: center;
-  padding: 30px 12px;
-  font-size: 12px;
-  color: #806e63;
+  padding: 30px 15px;
+  line-height: 1.8;
+  margin-top: 40px;
 }
 
-footer a {
-  color: var(--terracotta);
-  text-decoration: none;
+footer .bengali {
+  color: #e8cda0;
 }
 
-/* DESKTOP */
-
-@media (min-width: 650px) {
-  .products {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .section {
-    padding-left: 30px;
-    padding-right: 30px;
-  }
-}
-
-@media (min-width: 950px) {
-  .products {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+@media (min-width: 700px) {
+  .products { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .logo { font-size: 55px; }
 }
 </style>
 </head>
@@ -408,687 +309,337 @@ footer a {
 <body>
 
 <header>
-  <h1 class="logo">মেহুল</h1>
-  <div class="subtitle">MEHUL JEWELLERY</div>
+  <h1 class="logo">MEHUL</h1>
+  <div class="bengali">মেহুল</div>
+  <div class="tagline">অলংকারে বাঙালিয়ানা</div>
 </header>
 
-<div class="discount">
-  ✨ <strong>5% DISCOUNT</strong> ✨
-  &nbsp; A LITTLE SOMETHING SPECIAL FOR YOU!
+<div class="promo">
+  ✦ A LITTLE GIFT FOR YOU — ENJOY 5% OFF ✦
 </div>
 
-<nav id="navigation">
-  <button class="active" onclick="showCategory('All',this)">All</button>
-  <button onclick="showCategory('Earrings',this)">Earrings</button>
-  <button onclick="showCategory('Rings',this)">Rings</button>
-  <button onclick="showCategory('Necklaces',this)">Necklaces</button>
+<section class="intro">
+  <h2>বাংলার ঐতিহ্যে, নিজের সাজে</h2>
+  <p>Handpicked jewellery, inspired by the beauty and heritage of Bengal.</p>
+  <div class="pattern">❖ ✿ ❖</div>
+</section>
+
+<nav class="categories" id="categories">
+  <button class="active" data-category="All">All</button>
+  <button data-category="Earrings">Earrings</button>
+  <button data-category="Rings">Rings</button>
+  <button data-category="Necklaces">Necklaces</button>
+  <button data-category="Churi & Bangle">Churi & Bangle</button>
 </nav>
 
-<section class="hero">
-  <h2>Elegance in Every Detail</h2>
-  <p>Discover something beautiful, made for you.</p>
+<h2 class="section-title" id="sectionTitle">Our Collection</h2>
+<main class="products" id="products"></main>
+
+<section class="cart-area" id="cart">
+  <h2>আপনার পছন্দের ঝুড়ি</h2>
+  <div id="cartItems">Your cart is empty.</div>
+  <div class="cart-total" id="cartTotal">Total: ৳0</div>
+
+  <h3>Delivery Information</h3>
+  <form class="checkout-form" id="checkoutForm">
+    <input id="customerName" placeholder="Your name" required>
+    <input id="customerPhone" placeholder="Phone number" required>
+    <textarea id="customerAddress" placeholder="Full delivery address" required></textarea>
+    <button class="checkout-button" type="submit">
+      Place COD Order
+    </button>
+  </form>
+  <p style="font-size:12px;text-align:center;">
+    Cash on Delivery only.
+  </p>
 </section>
 
-<section class="section">
-  <h2 class="section-title" id="sectionTitle">Our Collection</h2>
-  <div class="products" id="products"></div>
-</section>
-
-<!-- IMAGE ZOOM POPUP -->
-
-<div class="zoom-modal" id="zoomModal"
-     onclick="closeZoom()">
-
-  <button class="close-zoom"
-          onclick="closeZoom()"
-          aria-label="Close">&times;</button>
-
-  <div class="zoom-content"
-       onclick="event.stopPropagation()">
-
-    <img id="zoomImage" src="" alt="Product enlarged">
-
-    <div class="zoom-info" id="zoomInfo"></div>
-
-  </div>
+<div id="zoomModal">
+  <button id="closeZoom" aria-label="Close">&times;</button>
+  <img id="zoomImage" src="" alt="Enlarged jewellery photo">
 </div>
 
-<!-- SHOPPING BAG -->
-
-<section class="cart-section" id="cartSection">
-
-  <h2>Your Shopping Bag</h2>
-
-  <div class="cart-content">
-
-    <div id="cartItems">
-      <p style="text-align:center;font-size:13px;">
-        Your bag is empty.
-      </p>
-    </div>
-
-    <div class="total" id="total">Total: ৳0</div>
-
-    <div class="checkout">
-
-      <h3>Delivery Information</h3>
-
-      <input id="customerName"
-             type="text"
-             placeholder="Your Full Name">
-
-      <input id="customerPhone"
-             type="tel"
-             placeholder="Phone Number">
-
-      <textarea id="customerAddress"
-                placeholder="Full Delivery Address"></textarea>
-
-      <p style="font-size:12px;text-align:center;">
-        Payment Method: Cash on Delivery
-      </p>
-
-      <button class="order-btn"
-              id="orderButton"
-              onclick="placeOrder()">
-        PLACE YOUR ORDER
-      </button>
-
-    </div>
-
-  </div>
-</section>
-
 <footer>
-  <p>Thank you for choosing Mehul ♡</p>
-  <p>Uttara, Dhaka</p>
-
-  <a href="https://www.instagram.com/mehul_bd/"
-     target="_blank">
-    Follow us on Instagram
-  </a>
+  <div class="bengali">মেহুল</div>
+  <strong>MEHUL</strong>
+  <p>বাংলার ছোঁয়ায় আপনার প্রতিদিনের সাজ</p>
+  <p>Instagram: @mehul_bd</p>
+  <p>Uttara, Dhaka, Bangladesh</p>
 </footer>
 
-
 <script>
+/*
+  IMPORTANT:
+  1. Replace the image filenames below with your actual filenames.
+  2. Add your existing Apps Script Web App URL.
+  3. Add your remaining products to this products array.
+*/
 
-// =====================================
-// GOOGLE APPS SCRIPT URL
-// =====================================
+const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
 
-const SCRIPT_URL = "PASTE_YOUR_EXISTING_WEB_APP_URL_HERE";
+const products = [
+  // RINGS — replace image filenames with your actual files
+  {id:"20",name:"Ring 20",category:"Rings",price:199,image:"images/20.jpg"},
+  {id:"23",name:"Ring 23",category:"Rings",price:199,image:"images/23.jpg"},
+  {id:"33",name:"Ring 33",category:"Rings",price:180,image:"images/33.jpg"},
+  {id:"34",name:"Ring 34",category:"Rings",price:180,image:"images/34.jpg"},
 
+  // NECKLACES / NECKPIECES
+  {id:"9216",name:"Pitol Polished",category:"Necklaces",price:250,image:"images/9216.jpg",soldOut:true},
+  {id:"9224",name:"Pitol Polished",category:"Necklaces",price:250,image:"images/9224.jpg"},
+  {id:"9268",name:"Diamond Cut",category:"Necklaces",price:400,image:"images/9268.jpg"},
+  {id:"9283",name:"Diamond Cut",category:"Necklaces",price:400,image:"images/9283.jpg"},
+  {id:"9289",name:"Diamond Cut",category:"Necklaces",price:400,image:"images/9289.jpg"},
+  {id:"9292",name:"Diamond Cut",category:"Necklaces",price:400,image:"images/9292.jpg"}
 
-// =====================================
-// PRODUCT COLLECTION
-// =====================================
+  /*
+  ADD YOUR OTHER PRODUCTS HERE, for example:
 
-const productsData = [
+  {id:"E01",name:"Earring 01",category:"Earrings",
+   price:180,image:"images/your-actual-file.jpg"},
 
-  // EARRINGS
-
-  {
-    id:"E01",
-    name:"Elegant Earrings",
-    code:"E01",
-    category:"Earrings",
-    image:"IMG_0069.jpg",
-    price:180,
-    available:true
-  },
-
-  {
-    id:"E02",
-    name:"Elegant Earrings",
-    code:"E02",
-    category:"Earrings",
-    image:"IMG_0071.jpg",
-    price:200,
-    available:true
-  },
-
-  {
-    id:"E03",
-    name:"Elegant Earrings",
-    code:"E03",
-    category:"Earrings",
-    image:"IMG_0075.jpg",
-    price:180,
-    available:true
-  },
-
-  {
-    id:"E04",
-    name:"Elegant Earrings",
-    code:"E04",
-    category:"Earrings",
-    image:"IMG_0077.jpg",
-    price:190,
-    available:true
-  },
-
-
-  // RINGS
-
-  {
-    id:"20",
-    name:"Ring",
-    code:"20",
-    category:"Rings",
-    image:"IMG_5420.jpg",
-    price:199,
-    available:true
-  },
-
-  {
-    id:"23",
-    name:"Ring",
-    code:"23",
-    category:"Rings",
-    image:"IMG_5423.jpg",
-    price:199,
-    available:true
-  },
-
-  {
-    id:"33",
-    name:"Ring",
-    code:"33",
-    category:"Rings",
-    image:"IMG_5433.jpg",
-    price:180,
-    available:true
-  },
-
-  {
-    id:"34",
-    name:"Ring",
-    code:"34",
-    category:"Rings",
-    image:"IMG_5434.jpg",
-    price:180,
-    available:true
-  },
-
-
-  // NECKPIECES - PITOL POLISHED
-
-  {
-    id:"9216",
-    name:"Pitol Polished",
-    code:"9216",
-    category:"Necklaces",
-    image:"IMG_9216.jpg",
-    price:250,
-    available:false
-  },
-
-  {
-    id:"9224",
-    name:"Pitol Polished",
-    code:"9224",
-    category:"Necklaces",
-    image:"IMG_9224.jpg",
-    price:250,
-    available:true
-  },
-
-
-  // NECKPIECES - DIAMOND CUT
-
-  {
-    id:"9268",
-    name:"Diamond Cut",
-    code:"9268",
-    category:"Necklaces",
-    image:"IMG_9268.jpg",
-    price:400,
-    available:true
-  },
-
-  {
-    id:"9283",
-    name:"Diamond Cut",
-    code:"9283",
-    category:"Necklaces",
-    image:"IMG_9283.jpg",
-    price:400,
-    available:true
-  },
-
-  {
-    id:"9289",
-    name:"Diamond Cut",
-    code:"9289",
-    category:"Necklaces",
-    image:"IMG_9289.jpg",
-    price:400,
-    available:true
-  },
-
-  {
-    id:"9292",
-    name:"Diamond Cut",
-    code:"9292",
-    category:"Necklaces",
-    image:"IMG_9292.jpg",
-    price:400,
-    available:true
-  }
-
+  {id:"C01",name:"Churi 01",category:"Churi & Bangle",
+   price:250,image:"images/your-actual-file.jpg"}
+  */
 ];
 
-
-// =====================================
-// 5% DISCOUNT DISPLAY
-// ORIGINAL SELLING PRICE IS UNCHANGED
-// =====================================
-
-function crossedPrice(price) {
-  return Math.ceil(price / 0.95);
-}
-
-
-// =====================================
-// PRODUCT IMAGE ZOOM
-// =====================================
-
-function openZoom(image,name,code,price) {
-
-  const modal = document.getElementById("zoomModal");
-
-  document.getElementById("zoomImage").src =
-    "images/" + image;
-
-  document.getElementById("zoomInfo").innerHTML =
-    "<strong>" + name + "</strong><br>" +
-    "Code: " + code + "<br>" +
-    "Price: ৳" + price;
-
-  modal.classList.add("show");
-
-  document.body.style.overflow = "hidden";
-
-}
-
-
-function closeZoom() {
-
-  document.getElementById("zoomModal")
-    .classList.remove("show");
-
-  document.getElementById("zoomImage").src = "";
-
-  document.body.style.overflow = "";
-
-}
-
-
-// Close zoom with Escape key
-
-document.addEventListener("keydown",function(event) {
-
-  if(event.key === "Escape") {
-    closeZoom();
-  }
-
-});
-
-
-// =====================================
-// DISPLAY PRODUCTS
-// =====================================
-
-let currentCategory = "All";
-
+let selectedCategory = "All";
 let cart = [];
 
+const productContainer = document.getElementById("products");
 
 function renderProducts() {
-
-  const container =
-    document.getElementById("products");
-
-  const filtered = productsData.filter(product =>
-    currentCategory === "All" ||
-    product.category === currentCategory
+  const filtered = products.filter(p =>
+    selectedCategory === "All" || p.category === selectedCategory
   );
 
   document.getElementById("sectionTitle").textContent =
-    currentCategory === "All"
-      ? "Our Collection"
-      : currentCategory;
+    selectedCategory === "All" ? "Our Collection" : selectedCategory;
 
-  if(filtered.length === 0) {
+  productContainer.innerHTML = "";
 
-    container.innerHTML =
-      '<p class="coming">Beautiful pieces coming soon ♡</p>';
+  filtered.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "product";
 
-    return;
+    const photoWrap = document.createElement("div");
+    photoWrap.className = "photo-wrap";
 
-  }
+    const img = document.createElement("img");
+    img.className = "product-photo";
+    img.src = p.image;
+    img.alt = p.name;
+    img.loading = "lazy";
+    img.addEventListener("click", () => openZoom(p.image, p.name));
 
-  container.innerHTML = filtered.map(product => `
+    img.onerror = () => {
+      img.alt = "Please check this product image filename";
+    };
 
-    <div class="product">
+    photoWrap.appendChild(img);
 
-      <div class="image-wrap"
-           onclick="openZoom(
-             '${product.image}',
-             '${product.name}',
-             '${product.code}',
-             ${product.price}
-           )">
+    if (p.soldOut) {
+      const label = document.createElement("span");
+      label.className = "sold-label";
+      label.textContent = "SOLD OUT";
+      photoWrap.appendChild(label);
+    }
 
-        ${!product.available ? `
-          <div class="sold-out">SOLD OUT</div>
-        ` : ""}
+    const name = document.createElement("h3");
+    name.textContent = p.name + " · " + p.id;
 
-        <img
-          src="images/${product.image}"
-          alt="${product.name}"
-          loading="lazy"
-          onerror="this.style.display='none'"
-        >
+    const price = document.createElement("div");
+    price.className = "price";
 
-      </div>
+    const oldPrice = document.createElement("span");
+    oldPrice.className = "old-price";
+    oldPrice.textContent = "৳" + Math.ceil(p.price / 0.95);
 
-      <div class="product-info">
+    const newPrice = document.createElement("span");
+    newPrice.className = "new-price";
+    newPrice.textContent = "৳" + p.price;
 
-        <h3>${product.name}</h3>
+    price.append(oldPrice, newPrice);
 
-        <div class="product-code">
-          Code: ${product.code}
-        </div>
+    const addButton = document.createElement("button");
+    addButton.textContent = p.soldOut ? "Sold Out" : "Add to Cart";
+    addButton.disabled = !!p.soldOut;
+    addButton.addEventListener("click", () => addToCart(p.id));
 
-        <div>
-
-          <span class="old-price">
-            ৳${crossedPrice(product.price)}
-          </span>
-
-          <span class="new-price">
-            ৳${product.price}
-          </span>
-
-        </div>
-
-        <button
-          class="add-btn"
-          ${!product.available ? "disabled" : ""}
-          onclick="addToCart('${product.id}')">
-
-          ${product.available ? "ADD TO BAG" : "SOLD OUT"}
-
-        </button>
-
-      </div>
-
-    </div>
-
-  `).join("");
-
+    card.append(photoWrap, name, price, addButton);
+    productContainer.appendChild(card);
+  });
 }
 
+document.getElementById("categories").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
 
-// =====================================
-// CATEGORY NAVIGATION
-// =====================================
+  selectedCategory = e.target.dataset.category;
 
-function showCategory(category,button) {
-
-  currentCategory = category;
-
-  document.querySelectorAll("nav button").forEach(btn => {
-    btn.classList.remove("active");
-  });
-
-  button.classList.add("active");
+  document.querySelectorAll(".categories button").forEach(btn =>
+    btn.classList.toggle("active", btn === e.target)
+  );
 
   renderProducts();
-
-  window.scrollTo({
-    top:document.querySelector(".hero").offsetTop,
-    behavior:"smooth"
-  });
-
-}
-
-
-// =====================================
-// SHOPPING CART
-// =====================================
+});
 
 function addToCart(id) {
-
-  const product = productsData.find(p => p.id === id);
-
-  if(!product || !product.available) return;
+  const product = products.find(p => p.id === id);
+  if (!product || product.soldOut) return;
 
   const existing = cart.find(item => item.id === id);
 
-  if(existing) {
-
+  if (existing) {
     existing.quantity++;
-
   } else {
-
-    cart.push({
-      id:product.id,
-      name:product.name,
-      code:product.code,
-      price:product.price,
-      quantity:1
-    });
-
+    cart.push({...product, quantity:1});
   }
 
   renderCart();
-
-  document.getElementById("cartSection")
-    .scrollIntoView({behavior:"smooth"});
-
 }
 
-
-function changeQuantity(id,change) {
-
+function changeQuantity(id, amount) {
   const item = cart.find(p => p.id === id);
+  if (!item) return;
 
-  if(!item) return;
+  item.quantity += amount;
 
-  item.quantity += change;
-
-  if(item.quantity <= 0) {
-
+  if (item.quantity <= 0) {
     cart = cart.filter(p => p.id !== id);
-
   }
 
   renderCart();
-
 }
-
 
 function renderCart() {
+  const container = document.getElementById("cartItems");
+  container.innerHTML = "";
 
-  const container =
-    document.getElementById("cartItems");
-
-  if(cart.length === 0) {
-
-    container.innerHTML =
-      '<p style="text-align:center;font-size:13px;">Your bag is empty.</p>';
-
-  } else {
-
-    container.innerHTML = cart.map(item => `
-
-      <div class="cart-item">
-
-        <div>
-
-          <strong>${item.name}</strong><br>
-          Code: ${item.code}<br>
-          ৳${item.price} each
-
-        </div>
-
-        <div class="quantity">
-
-          <button onclick="changeQuantity('${item.id}',-1)">−</button>
-
-          ${item.quantity}
-
-          <button onclick="changeQuantity('${item.id}',1)">+</button>
-
-        </div>
-
-        <strong>
-          ৳${item.price * item.quantity}
-        </strong>
-
-      </div>
-
-    `).join("");
-
+  if (!cart.length) {
+    container.textContent = "Your cart is empty.";
   }
 
-  const total = cart.reduce(
-    (sum,item) => sum + item.price * item.quantity,
-    0
+  cart.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    const details = document.createElement("span");
+    details.textContent = item.name + " · ৳" + item.price;
+
+    const controls = document.createElement("span");
+
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.type = "button";
+    minus.addEventListener("click", () => changeQuantity(item.id,-1));
+
+    const count = document.createElement("span");
+    count.textContent = " " + item.quantity + " ";
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.type = "button";
+    plus.addEventListener("click", () => changeQuantity(item.id,1));
+
+    controls.append(minus,count,plus);
+    row.append(details,controls);
+    container.appendChild(row);
+  });
+
+  const total = cart.reduce((sum,item) =>
+    sum + item.price * item.quantity, 0
   );
 
-  document.getElementById("total").textContent =
+  document.getElementById("cartTotal").textContent =
     "Total: ৳" + total;
-
 }
 
+// Product photo zoom
+const zoomModal = document.getElementById("zoomModal");
+const zoomImage = document.getElementById("zoomImage");
 
-// =====================================
-// PLACE ORDER - CASH ON DELIVERY
-// =====================================
+function openZoom(src, alt) {
+  zoomImage.src = src;
+  zoomImage.alt = alt;
+  zoomModal.style.display = "flex";
+}
 
-async function placeOrder() {
+function closeZoom() {
+  zoomModal.style.display = "none";
+  zoomImage.src = "";
+}
 
-  if(cart.length === 0) {
+document.getElementById("closeZoom").addEventListener("click", closeZoom);
 
-    alert("Please add products to your bag first.");
+zoomModal.addEventListener("click", e => {
+  if (e.target === zoomModal) closeZoom();
+});
 
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeZoom();
+});
+
+// COD checkout
+document.getElementById("checkoutForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!cart.length) {
+    alert("Your cart is empty.");
     return;
-
   }
 
-  const name =
-    document.getElementById("customerName").value.trim();
-
-  const phone =
-    document.getElementById("customerPhone").value.trim();
-
-  const address =
-    document.getElementById("customerAddress").value.trim();
-
-  if(!name || !phone || !address) {
-
-    alert("Please fill in all delivery information.");
-
-    return;
-
-  }
-
-  if(SCRIPT_URL === "PASTE_YOUR_EXISTING_WEB_APP_URL_HERE") {
-
+  if (!SCRIPT_URL.startsWith("https://")) {
     alert("Please add your Google Apps Script Web App URL first.");
-
     return;
-
   }
 
-  const total = cart.reduce(
-    (sum,item) => sum + item.price * item.quantity,
-    0
-  );
+  const button = e.target.querySelector("button[type=submit]");
+  button.disabled = true;
+  button.textContent = "Placing order...";
 
-  const payload = {
-
-    name:name,
-    phone:phone,
-    address:address,
-
-    paymentMethod:"Cash on Delivery",
-
-    items:cart.map(item => ({
-
-      id:item.id,
-      name:item.name,
-      code:item.code,
-      price:item.price,
-      quantity:item.quantity
-
+  const order = {
+    customerName: document.getElementById("customerName").value.trim(),
+    phone: document.getElementById("customerPhone").value.trim(),
+    address: document.getElementById("customerAddress").value.trim(),
+    paymentMethod: "Cash on Delivery",
+    items: cart.map(item => ({
+      id: item.id,
+      name: item.name,
+      price: item.price,
+      quantity: item.quantity
     })),
-
-    total:total
-
+    total: cart.reduce((sum,item) =>
+      sum + item.price * item.quantity, 0
+    )
   };
 
-  const button =
-    document.getElementById("orderButton");
-
-  button.disabled = true;
-  button.textContent = "SENDING ORDER...";
-
   try {
-
-    await fetch(SCRIPT_URL, {
-
-      method:"POST",
-
-      mode:"no-cors",
-
-      headers:{
-        "Content-Type":"text/plain;charset=utf-8"
-      },
-
-      body:JSON.stringify(payload)
-
+    const response = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify(order)
     });
 
-    alert(
-      "Thank you for shopping with Mehul! ♡\n\n" +
-      "Your order request has been sent."
-    );
+    const result = await response.json();
 
+    if (!result.success) {
+      throw new Error(result.error || "Order could not be placed.");
+    }
+
+    alert("Thank you! Your order has been placed.");
     cart = [];
-
     renderCart();
-
-    document.getElementById("customerName").value = "";
-    document.getElementById("customerPhone").value = "";
-    document.getElementById("customerAddress").value = "";
+    e.target.reset();
 
   } catch(error) {
-
-    alert("Something went wrong. Please try again.");
-
-    console.error(error);
-
+    alert("Order failed: " + error.message);
   } finally {
-
     button.disabled = false;
-    button.textContent = "PLACE YOUR ORDER";
-
+    button.textContent = "Place COD Order";
   }
-
-}
-
-
-// =====================================
-// INITIALIZE
-// =====================================
+});
 
 renderProducts();
 renderCart();
-
 </script>
 
 </body>

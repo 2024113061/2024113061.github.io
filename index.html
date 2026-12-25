@@ -3,252 +3,333 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>মেহুল | Mehul Jewellery</title>
 
 <style>
 :root {
-  --cream: #f8f2e9;
-  --brown: #633b2d;
-  --terracotta: #a65f45;
-  --white: #fffdf9;
+  --cream: #fffaf3;
+  --terracotta: #a65d43;
+  --dark: #29221e;
+  --soft: #f4e8dc;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   background: var(--cream);
-  color: var(--brown);
-  font-family: Georgia, serif;
-}
-
-.promo {
-  background: var(--brown);
-  color: white;
-  text-align: center;
-  padding: 12px 8px;
-  font-size: 13px;
-  letter-spacing: 1px;
+  color: var(--dark);
+  font-family: Arial, sans-serif;
 }
 
 header {
   text-align: center;
-  padding: 30px 15px;
+  padding: 25px 12px 18px;
 }
 
 .logo {
-  font-size: 48px;
-  letter-spacing: 4px;
-  font-weight: bold;
+  font-family: Georgia, serif;
+  font-size: 37px;
+  letter-spacing: 3px;
+  margin: 0;
+  color: var(--terracotta);
 }
 
-.tagline {
+.subtitle {
   font-size: 11px;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
+  margin-top: 7px;
+}
+
+.discount {
+  background: #29221e;
+  color: white;
+  text-align: center;
+  padding: 13px 8px;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.discount strong {
+  color: #f3cba9;
 }
 
 nav {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 18px;
-  padding: 15px;
-  border-top: 1px solid #ddcbbb;
-  border-bottom: 1px solid #ddcbbb;
+  gap: 9px;
+  padding: 17px 8px;
+  position: sticky;
+  top: 0;
+  background: var(--cream);
+  z-index: 10;
+  border-bottom: 1px solid #eadbcf;
 }
 
-nav a {
-  color: var(--brown);
-  text-decoration: none;
-  font-size: 14px;
+nav button {
+  background: transparent;
+  border: 1px solid var(--terracotta);
+  color: var(--terracotta);
+  padding: 9px 14px;
+  cursor: pointer;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+nav button.active,
+nav button:hover {
+  background: var(--terracotta);
+  color: white;
 }
 
 .hero {
   text-align: center;
-  padding: 65px 15px;
+  padding: 35px 15px 25px;
 }
 
-.hero h1 {
-  font-weight: normal;
-  font-size: 34px;
-}
-
-.hero p { line-height: 1.8; }
-
-.button {
-  display: inline-block;
-  background: var(--brown);
-  color: white;
-  padding: 12px 22px;
-  text-decoration: none;
-  margin-top: 12px;
-}
-
-.section { padding: 35px 16px; }
-
-.section h2 {
-  text-align: center;
-  font-size: 28px;
+.hero h2 {
+  font-family: Georgia, serif;
+  font-size: 27px;
   font-weight: normal;
 }
 
-.categories {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  max-width: 650px;
-  margin: 25px auto;
+.hero p {
+  color: #76645b;
+  font-size: 13px;
 }
 
-.category {
-  background: #eadbca;
+.section {
+  padding: 15px 13px 35px;
+}
+
+.section-title {
   text-align: center;
-  padding: 25px 8px;
-  text-decoration: none;
-  color: var(--brown);
-  font-size: 19px;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: normal;
+  margin: 20px 0 25px;
 }
 
 .products {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-  max-width: 850px;
-  margin: 25px auto;
+  gap: 13px;
+  max-width: 950px;
+  margin: auto;
 }
 
 .product {
-  background: var(--white);
-  padding: 10px;
+  background: white;
+  border: 1px solid #eee3d9;
+  overflow: hidden;
+  position: relative;
+}
+
+.image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  overflow: hidden;
+  background: #f5eee8;
+}
+
+.image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sold-out {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #000;
+  color: white;
+  text-align: center;
+  padding: 11px 5px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  z-index: 2;
+}
+
+.product-info {
+  padding: 12px 9px 14px;
   text-align: center;
 }
 
-.product img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+.product-info h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 3px 0 8px;
 }
 
-.product h3 {
-  font-weight: normal;
+.product-code {
+  font-size: 11px;
+  color: #8c766b;
+  margin-bottom: 8px;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #a59a93;
+  font-size: 12px;
+  margin-right: 5px;
+}
+
+.new-price {
   font-size: 16px;
+  font-weight: bold;
+  color: var(--terracotta);
 }
 
-.price { font-weight: bold; }
-
-.status {
-  font-size: 13px;
-  color: #54714d;
-}
-
-.add-cart {
-  display: block;
+.add-btn {
   width: 100%;
-  background: var(--brown);
+  margin-top: 11px;
+  padding: 10px 5px;
+  background: var(--terracotta);
   color: white;
   border: none;
-  padding: 11px;
-  margin-top: 8px;
-  font-family: Georgia, serif;
-  font-size: 14px;
   cursor: pointer;
+  font-size: 12px;
+}
+
+.add-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.coming {
+  text-align: center;
+  padding: 35px 10px;
+  color: #8b7569;
+  font-family: Georgia, serif;
 }
 
 .cart-section {
-  background: var(--white);
-  padding: 20px;
-  max-width: 850px;
-  margin: 25px auto;
+  background: var(--soft);
+  padding: 30px 15px;
+  margin-top: 25px;
+}
+
+.cart-section h2 {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+
+.cart-content {
+  max-width: 500px;
+  margin: auto;
 }
 
 .cart-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
   padding: 12px 0;
-  border-bottom: 1px solid #ddcbbb;
+  border-bottom: 1px solid #ddcbbd;
+  font-size: 13px;
+  gap: 10px;
 }
 
-.cart-controls button {
-  background: var(--brown);
-  color: white;
-  border: none;
-  padding: 6px 10px;
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.quantity button {
+  border: 1px solid var(--terracotta);
+  background: transparent;
+  padding: 4px 9px;
   cursor: pointer;
-  margin: 2px;
 }
 
-.cart-total {
+.remove-btn {
+  border: none;
+  color: #a33;
+  background: none;
+  cursor: pointer;
+}
+
+.total {
   text-align: right;
   font-weight: bold;
-  font-size: 20px;
-  margin-top: 20px;
-}
-
-#order-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-#order-form label {
-  font-size: 14px;
-  font-weight: bold;
-}
-
-#order-form input,
-#order-form textarea,
-#order-form select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ddcbbb;
-  background: var(--white);
-  color: var(--brown);
-  font-family: Georgia, serif;
-  font-size: 14px;
-  border-radius: 3px;
-}
-
-#order-form textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-#order-form input:focus,
-#order-form textarea:focus,
-#order-form select:focus {
-  outline: 1px solid var(--terracotta);
+  font-size: 18px;
+  margin: 20px 0;
 }
 
 .checkout {
-  background: var(--terracotta);
-  color: white;
-  border: none;
-  padding: 13px 20px;
-  width: 100%;
-  margin-top: 15px;
-  font-family: Georgia, serif;
-  font-size: 15px;
-  cursor: pointer;
+  max-width: 500px;
+  margin: 25px auto 0;
 }
 
-.checkout:disabled {
-  opacity: 0.6;
+.checkout h3 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  text-align: center;
+}
+
+.checkout input,
+.checkout textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  border: 1px solid #d8c6b9;
+  background: white;
+  font-size: 13px;
+}
+
+.checkout textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.order-btn {
+  width: 100%;
+  padding: 14px;
+  background: #29221e;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 14px;
 }
 
 footer {
-  background: #eadbca;
-  padding: 30px 15px;
   text-align: center;
-  line-height: 2;
+  padding: 30px 12px;
+  font-size: 12px;
+  color: #806e63;
+}
+
+footer a {
+  color: var(--terracotta);
+  text-decoration: none;
 }
 
 @media (min-width: 650px) {
   .products {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .section {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+@media (min-width: 950px) {
+  .products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 </style>
@@ -256,388 +337,583 @@ footer {
 
 <body>
 
-<!-- TOP PROMOTION -->
-<div class="promo">
-  ♥ A LITTLE EXTRA LOVE FROM MEHUL ♥
-  EXPLORE OUR COLLECTIONS
-</div>
-
-<!-- HEADER -->
 <header>
-  <div class="logo">মেহুল</div>
-  <p class="tagline">MEHUL JEWELLERY</p>
-  <p>Tradition • Elegance • You</p>
+  <h1 class="logo">মেহুল</h1>
+  <div class="subtitle">MEHUL JEWELLERY</div>
 </header>
 
-<!-- NAVIGATION -->
-<nav>
-  <a href="#home">Home</a>
-  <a href="#collections">Collections</a>
-  <a href="#earrings">Earrings</a>
-  <a href="#rings">Rings</a>
-  <a href="#necklaces">Necklaces</a>
-  <a href="#bracelets">Bracelets</a>
-  <a href="#bangles">Bangles</a>
-  <a href="#rotonchur">Rotonchur</a>
-  <a href="#contact">Contact</a>
+<div class="discount">
+  ✨ <strong>5% DISCOUNT</strong> ✨
+  &nbsp; A LITTLE SOMETHING SPECIAL FOR YOU!
+</div>
+
+<nav id="navigation">
+  <button class="active" onclick="showCategory('All',this)">All</button>
+  <button onclick="showCategory('Earrings',this)">Earrings</button>
+  <button onclick="showCategory('Rings',this)">Rings</button>
+  <button onclick="showCategory('Necklaces',this)">Necklaces</button>
+  <button onclick="showCategory('Churi',this)">Churi</button>
+  <button onclick="showCategory('Bangles',this)">Bangles</button>
+  <button onclick="showCategory('Rotonchur',this)">Rotonchur</button>
 </nav>
 
-<!-- HOME -->
-<section class="hero" id="home">
-  <h1>A little tradition, a little elegance.</h1>
-  <p>Jewellery that tells your story.</p>
-  <a class="button" href="#collections">
-    EXPLORE COLLECTIONS
+<section class="hero">
+  <h2>Elegance in Every Detail</h2>
+  <p>Discover something beautiful, made for you.</p>
+</section>
+
+<section class="section">
+  <h2 class="section-title" id="sectionTitle">Our Collection</h2>
+  <div class="products" id="products"></div>
+</section>
+
+<section class="cart-section" id="cartSection">
+  <h2>Your Shopping Bag</h2>
+  <div class="cart-content">
+    <div id="cartItems">
+      <p style="text-align:center;font-size:13px;">Your bag is empty.</p>
+    </div>
+
+    <div class="total" id="total">Total: ৳0</div>
+
+    <div class="checkout">
+      <h3>Delivery Information</h3>
+
+      <input id="customerName" type="text"
+        placeholder="Your Full Name">
+
+      <input id="customerPhone" type="tel"
+        placeholder="Phone Number">
+
+      <textarea id="customerAddress"
+        placeholder="Full Delivery Address"></textarea>
+
+      <p style="font-size:12px;text-align:center;">
+        Payment Method: Cash on Delivery
+      </p>
+
+      <button class="order-btn" onclick="placeOrder()">
+        PLACE YOUR ORDER
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Thank you for choosing Mehul ♡</p>
+  <p>Uttara, Dhaka</p>
+  <a href="https://www.instagram.com/mehul_bd/" target="_blank">
+    Follow us on Instagram
   </a>
-</section>
-
-<!-- COLLECTIONS -->
-<section class="section" id="collections">
-  <h2>Our Collections</h2>
-
-  <div class="categories">
-    <a class="category" href="#rings">Rings</a>
-    <a class="category" href="#necklaces">Necklaces</a>
-    <a class="category" href="#earrings">Earrings</a>
-    <a class="category" href="#bracelets">Bracelets</a>
-    <a class="category" href="#bangles">Bangles & Churi</a>
-    <a class="category" href="#rotonchur">Rotonchur</a>
-  </div>
-</section>
-
-<!-- EARRINGS -->
-<section class="section" id="earrings">
-<h2>Earrings Collection</h2>
-
-<div class="products">
-
-  <div class="product">
-    <img src="images/IMG_0069.jpg" alt="E01">
-    <h3>E01</h3>
-    <p class="price">Price: ৳180</p>
-    <p class="status">Available</p>
-    <button class="add-cart" onclick="addToCart('E01',180)">ADD TO CART</button>
-  </div>
-
-  <div class="product">
-    <img src="images/IMG_0071.jpg" alt="E02">
-    <h3>E02</h3>
-    <p class="price">Price: ৳200</p>
-    <p class="status">Available</p>
-    <button class="add-cart" onclick="addToCart('E02',200)">ADD TO CART</button>
-  </div>
-
-  <div class="product">
-    <img src="images/IMG_0075.jpg" alt="E03">
-    <h3>E03</h3>
-    <p class="price">Price: ৳180</p>
-    <p class="status">Available</p>
-    <button class="add-cart" onclick="addToCart('E03',180)">ADD TO CART</button>
-  </div>
-
-  <div class="product">
-    <img src="images/IMG_0077.jpg" alt="E04">
-    <h3>E04</h3>
-    <p class="price">Price: ৳190</p>
-    <p class="status">Available</p>
-    <button class="add-cart" onclick="addToCart('E04',190)">ADD TO CART</button>
-  </div>
-
-</div>
-</section>
-
-<!-- RINGS -->
-<section class="section" id="rings">
-<h2>Rings Collection</h2>
-
-<div class="products">
-
-  <div class="product">
-    <img src="IMG_5420.jpg" alt="Ring 01">
-    <h3>RING 01</h3>
-    <p class="price">Price: ৳199</p>
-    <p class="status">Available</p>
-    <button class="add-cart" onclick="addToCart('RING 01',199)">ADD TO CART</button>
-  </div>
-
-  <div class="product">
-    <img src="IMG_5423.jpg" alt="Ring 02">
-    <h3>RING 02</h3>
-    <p class="price">Price: ৳199</p>
-    <p class="status">Available</p>
-    <button class="add-cart" onclick="addToCart('RING 02',199)">ADD TO CART</button>
-  </div>
-
-  <div class="product">
-    <img src="IMG_5433.jpg" alt="Ring 03">
-    <h3>RING 03</h3>
-    <p class="price">Price: ৳180</p>
-    <p class="status">Available</p>
-    <button class="add-cart" onclick="addToCart('RING 03',180)">ADD TO CART</button>
-  </div>
-
-  <div class="product">
-    <img src="IMG_5434.jpg" alt="Ring 04">
-    <h3>RING 04</h3>
-    <p class="price">Price: ৳180</p>
-    <p class="status">Available</p>
-    <button class="add-cart" onclick="addToCart('RING 04',180)">ADD TO CART</button>
-  </div>
-
-</div>
-</section>
-
-<!-- NECKLACES -->
-<section class="section" id="necklaces">
-<h2>Necklaces</h2>
-<p style="text-align:center">Coming soon</p>
-</section>
-
-<!-- BRACELETS -->
-<section class="section" id="bracelets">
-<h2>Bracelets</h2>
-<p style="text-align:center">Coming soon</p>
-</section>
-
-<!-- BANGLES -->
-<section class="section" id="bangles">
-<h2>Bangles & Churi</h2>
-
-<div class="products">
-
-  <div class="product">
-    <img src="f86fff7f-ca33-4062-b4b9-cc9abd44a1f7.JPG"
-         alt="Mehul Bangle">
-    <h3>B01</h3>
-    <p class="price">Price: ৳200 (per pair)</p>
-    <p class="status">Available</p>
-    <button class="add-cart" onclick="addToCart('B01',200)">ADD TO CART</button>
-  </div>
-
-</div>
-</section>
-
-<!-- ROTONCHUR -->
-<section class="section" id="rotonchur">
-<h2>Rotonchur Collection</h2>
-
-<div class="products">
-
-  <div class="product">
-    <img src="21ef7bb5-bdc2-4bbd-91eb-de9a870718e0.JPG"
-         alt="Mehul Rotonchur">
-    <h3>R01</h3>
-    <p class="price">Price: ৳250</p>
-    <p class="status">Available</p>
-    <button class="add-cart" onclick="addToCart('R01',250)">ADD TO CART</button>
-  </div>
-
-</div>
-</section>
-
-<!-- SHOPPING CART -->
-<section class="section" id="cart">
-<h2>Your Shopping Cart 🛍️</h2>
-
-<div class="cart-section">
-
-  <div id="cart-items">
-    <p>Your cart is empty.</p>
-  </div>
-
-  <div class="cart-total">
-    Total: ৳<span id="cart-total">0</span>
-  </div>
-
-  <h3>Delivery Information</h3>
-
-  <form id="order-form">
-
-    <label>Full Name</label>
-    <input type="text" id="customer-name" required
-           placeholder="Enter your full name">
-
-    <label>Email Address</label>
-    <input type="email" id="customer-email" required
-           placeholder="Enter your email">
-
-    <label>Mobile Number</label>
-    <input type="tel" id="customer-phone" required
-           placeholder="01XXXXXXXXX">
-
-    <label>Full Delivery Address</label>
-    <textarea id="customer-address" required
-              placeholder="House, Road, Area, District"></textarea>
-
-    <label>Delivery Area</label>
-    <select id="delivery-area" required>
-      <option value="">Select your delivery area</option>
-      <option value="Inside Dhaka">Inside Dhaka — ৳70</option>
-      <option value="Outside Dhaka">Outside Dhaka — ৳140</option>
-    </select>
-
-    <p>Payment Method: Cash on Delivery</p>
-
-    <button class="checkout" type="submit">
-      CONFIRM MY ORDER
-    </button>
-
-  </form>
-</div>
-</section>
-
-<!-- FOOTER -->
-<footer id="contact">
-  <h2>মেহুল</h2>
-  <p>Uttara, Dhaka, Bangladesh</p>
-  <p>Instagram: @mehul_bd</p>
-
-  <a class="button"
-     href="https://www.instagram.com/mehul_bd/"
-     target="_blank">
-     CONTACT MEHUL
-  </a>
-
-  <p>© Mehul Jewellery</p>
 </footer>
 
 <script>
 
+// ====================================
+// GOOGLE APPS SCRIPT WEB APP URL
+// ====================================
+
+const SCRIPT_URL = "PASTE_YOUR_EXISTING_WEB_APP_URL_HERE";
+
+
+// ====================================
+// PRODUCT COLLECTION
+// ====================================
+
+const productsData = [
+
+  // EARRINGS
+
+  {
+    id:"E01",
+    name:"Elegant Earrings",
+    code:"E01",
+    category:"Earrings",
+    image:"IMG_0069.jpg",
+    price:180,
+    available:true
+  },
+
+  {
+    id:"E02",
+    name:"Elegant Earrings",
+    code:"E02",
+    category:"Earrings",
+    image:"IMG_0071.jpg",
+    price:200,
+    available:true
+  },
+
+  {
+    id:"E03",
+    name:"Elegant Earrings",
+    code:"E03",
+    category:"Earrings",
+    image:"IMG_0075.jpg",
+    price:180,
+    available:true
+  },
+
+  {
+    id:"E04",
+    name:"Elegant Earrings",
+    code:"E04",
+    category:"Earrings",
+    image:"IMG_0077.jpg",
+    price:190,
+    available:true
+  },
+
+
+  // RINGS
+
+  {
+    id:"20",
+    name:"Ring",
+    code:"20",
+    category:"Rings",
+    image:"IMG_5420.jpg",
+    price:199,
+    available:true
+  },
+
+  {
+    id:"23",
+    name:"Ring",
+    code:"23",
+    category:"Rings",
+    image:"IMG_5423.jpg",
+    price:199,
+    available:true
+  },
+
+  {
+    id:"33",
+    name:"Ring",
+    code:"33",
+    category:"Rings",
+    image:"IMG_5433.jpg",
+    price:180,
+    available:true
+  },
+
+  {
+    id:"34",
+    name:"Ring",
+    code:"34",
+    category:"Rings",
+    image:"IMG_5434.jpg",
+    price:180,
+    available:true
+  },
+
+
+  // PITOL POLISHED
+
+  {
+    id:"9216",
+    name:"Pitol Polished",
+    code:"9216",
+    category:"Churi",
+    image:"IMG_9216.jpg",
+    price:250,
+    available:false
+  },
+
+  {
+    id:"9224",
+    name:"Pitol Polished",
+    code:"9224",
+    category:"Churi",
+    image:"IMG_9224.jpg",
+    price:250,
+    available:true
+  },
+
+
+  // DIAMOND CUT
+
+  {
+    id:"9268",
+    name:"Diamond Cut",
+    code:"9268",
+    category:"Churi",
+    image:"IMG_9268.jpg",
+    price:400,
+    available:true
+  },
+
+  {
+    id:"9283",
+    name:"Diamond Cut",
+    code:"9283",
+    category:"Churi",
+    image:"IMG_9283.jpg",
+    price:400,
+    available:true
+  },
+
+  {
+    id:"9289",
+    name:"Diamond Cut",
+    code:"9289",
+    category:"Churi",
+    image:"IMG_9289.jpg",
+    price:400,
+    available:true
+  },
+
+  {
+    id:"9292",
+    name:"Diamond Cut",
+    code:"9292",
+    category:"Churi",
+    image:"IMG_9292.jpg",
+    price:400,
+    available:true
+  },
+
+
+  // BANGLES
+
+  {
+    id:"B01",
+    name:"Bangle",
+    code:"B01",
+    category:"Bangles",
+    image:"f86fff7f-ca33-4062-b4b9-cc9abd44a1f7.JPG",
+    price:200,
+    available:true
+  },
+
+
+  // ROTONCHUR
+
+  {
+    id:"R01",
+    name:"Rotonchur",
+    code:"R01",
+    category:"Rotonchur",
+    image:"21ef7bb5-bdc2-4bbd-91eb-de9a870718e0.JPG",
+    price:250,
+    available:true
+  }
+
+];
+
+
+// ====================================
+// 5% DISCOUNT DISPLAY
+// ACTUAL PRICE DOES NOT CHANGE
+// ====================================
+
+function crossedPrice(price) {
+  return Math.ceil(price / 0.95);
+}
+
+
+// ====================================
+// DISPLAY PRODUCTS
+// ====================================
+
+let currentCategory = "All";
 let cart = [];
 
-function addToCart(name, price) {
+function renderProducts() {
 
-  let item = cart.find(product => product.name === name);
+  const container = document.getElementById("products");
 
-  if (item) {
-    item.quantity++;
+  const filtered = productsData.filter(product =>
+    currentCategory === "All" ||
+    product.category === currentCategory
+  );
+
+  document.getElementById("sectionTitle").textContent =
+    currentCategory === "All"
+      ? "Our Collection"
+      : currentCategory;
+
+  if(filtered.length === 0) {
+
+    container.innerHTML =
+      '<div class="coming">Beautiful pieces coming soon ♡</div>';
+
+    return;
+  }
+
+  container.innerHTML = filtered.map(product => `
+
+    <div class="product">
+
+      <div class="image-wrap">
+
+        ${!product.available ? `
+          <div class="sold-out">SOLD OUT</div>
+        ` : ""}
+
+        <img
+          src="images/${product.image}"
+          alt="${product.name}"
+          onerror="this.style.display='none'"
+        >
+
+      </div>
+
+      <div class="product-info">
+
+        <h3>${product.name}</h3>
+
+        <div class="product-code">
+          Code: ${product.code}
+        </div>
+
+        <div>
+          <span class="old-price">
+            ৳${crossedPrice(product.price)}
+          </span>
+
+          <span class="new-price">
+            ৳${product.price}
+          </span>
+        </div>
+
+        <button
+          class="add-btn"
+          ${!product.available ? "disabled" : ""}
+          onclick="addToCart('${product.id}')">
+
+          ${product.available ? "ADD TO BAG" : "SOLD OUT"}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  `).join("");
+
+}
+
+
+// ====================================
+// CATEGORY NAVIGATION
+// ====================================
+
+function showCategory(category,button) {
+
+  currentCategory = category;
+
+  document.querySelectorAll("nav button").forEach(btn =>
+    btn.classList.remove("active")
+  );
+
+  button.classList.add("active");
+
+  renderProducts();
+
+  window.scrollTo({
+    top: document.querySelector(".hero").offsetTop,
+    behavior:"smooth"
+  });
+
+}
+
+
+// ====================================
+// SHOPPING CART
+// ====================================
+
+function addToCart(id) {
+
+  const product = productsData.find(p => p.id === id);
+
+  if(!product || !product.available) return;
+
+  const existing = cart.find(item => item.id === id);
+
+  if(existing) {
+    existing.quantity++;
   } else {
     cart.push({
-      name: name,
-      price: price,
-      quantity: 1
+      id:product.id,
+      name:product.name,
+      code:product.code,
+      price:product.price,
+      quantity:1
     });
   }
 
   renderCart();
-  alert(name + " added to your cart!");
+
+  document.getElementById("cartSection").scrollIntoView({
+    behavior:"smooth"
+  });
+
 }
+
+
+function changeQuantity(id,change) {
+
+  const item = cart.find(p => p.id === id);
+
+  if(!item) return;
+
+  item.quantity += change;
+
+  if(item.quantity <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+
+  renderCart();
+
+}
+
 
 function renderCart() {
 
-  const cartItems = document.getElementById("cart-items");
-  const totalDisplay = document.getElementById("cart-total");
+  const container = document.getElementById("cartItems");
 
-  cartItems.innerHTML = "";
-  let total = 0;
+  if(cart.length === 0) {
 
-  if (cart.length === 0) {
-    cartItems.innerHTML = "<p>Your cart is empty.</p>";
-  }
+    container.innerHTML =
+      '<p style="text-align:center;font-size:13px;">Your bag is empty.</p>';
 
-  cart.forEach((item, index) => {
+  } else {
 
-    total += item.price * item.quantity;
+    container.innerHTML = cart.map(item => `
 
-    cartItems.innerHTML += `
       <div class="cart-item">
+
         <div>
-          <strong>${item.name}</strong>
-          <p>৳${item.price} × ${item.quantity}</p>
+          <strong>${item.name}</strong><br>
+          Code: ${item.code}<br>
+          ৳${item.price} each
         </div>
 
-        <div class="cart-controls">
-          <button type="button"
-            onclick="changeQuantity(${index},-1)">−</button>
+        <div class="quantity">
+
+          <button onclick="changeQuantity('${item.id}',-1)">−</button>
 
           ${item.quantity}
 
-          <button type="button"
-            onclick="changeQuantity(${index},1)">+</button>
+          <button onclick="changeQuantity('${item.id}',1)">+</button>
 
-          <button type="button"
-            onclick="removeItem(${index})">Remove</button>
         </div>
+
+        <strong>৳${item.price * item.quantity}</strong>
+
       </div>
-    `;
-  });
 
-  totalDisplay.textContent = total;
-}
+    `).join("");
 
-function changeQuantity(index, amount) {
-
-  cart[index].quantity += amount;
-
-  if (cart[index].quantity <= 0) {
-    cart.splice(index, 1);
   }
 
-  renderCart();
+  const total = cart.reduce(
+    (sum,item) => sum + item.price * item.quantity,
+    0
+  );
+
+  document.getElementById("total").textContent =
+    "Total: ৳" + total;
+
 }
 
-function removeItem(index) {
-  cart.splice(index, 1);
-  renderCart();
-}
 
-// GOOGLE SHEETS CONNECTION
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzR3kN2WD_xTPPcdY7p_o2gSpYsB5b1KzLdJxCXN9lOaqkdiI0Os9OSFRkC__nehd4i/exec";
+// ====================================
+// PLACE ORDER - CASH ON DELIVERY
+// ====================================
 
-document.getElementById("order-form").addEventListener("submit", async function(event) {
+async function placeOrder() {
 
-  event.preventDefault();
-
-  if (cart.length === 0) {
-    alert("Your cart is empty!");
+  if(cart.length === 0) {
+    alert("Please add products to your bag first.");
     return;
   }
 
-  const button = this.querySelector(".checkout");
-  button.disabled = true;
-  button.textContent = "PROCESSING...";
+  const name = document.getElementById("customerName").value.trim();
+
+  const phone = document.getElementById("customerPhone").value.trim();
+
+  const address = document.getElementById("customerAddress").value.trim();
+
+  if(!name || !phone || !address) {
+    alert("Please fill in all delivery information.");
+    return;
+  }
+
+  if(SCRIPT_URL === "PASTE_YOUR_EXISTING_WEB_APP_URL_HERE") {
+    alert("Please add your Google Apps Script Web App URL first.");
+    return;
+  }
+
+  const total = cart.reduce(
+    (sum,item) => sum + item.price * item.quantity,
+    0
+  );
 
   const payload = {
-    name: document.getElementById("customer-name").value.trim(),
-    email: document.getElementById("customer-email").value.trim(),
-    phone: document.getElementById("customer-phone").value.trim(),
-    address: document.getElementById("customer-address").value.trim(),
-    area: document.getElementById("delivery-area").value,
-    products: cart,
-    productTotal: cart.reduce(
-      (sum, item) => sum + item.price * item.quantity, 0
-    )
+
+    name:name,
+    phone:phone,
+    address:address,
+    paymentMethod:"Cash on Delivery",
+    items:cart.map(item => ({
+      id:item.id,
+      name:item.name,
+      code:item.code,
+      price:item.price,
+      quantity:item.quantity
+    })),
+    total:total
+
   };
 
   try {
 
     await fetch(SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
+
+      method:"POST",
+
+      mode:"no-cors",
+
+      headers:{
+        "Content-Type":"text/plain;charset=utf-8"
       },
-      body: JSON.stringify(payload)
+
+      body:JSON.stringify(payload)
+
     });
 
-    alert("Your order request has been sent. We are checking your order.");
+    alert(
+      "Thank you for shopping with Mehul! ♡\n\n" +
+      "Your order request has been sent."
+    );
 
     cart = [];
+
     renderCart();
-    this.reset();
 
-  } catch (error) {
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("customerAddress").value = "";
 
-    alert("Unable to send your order. Please try again.");
+  } catch(error) {
 
-  } finally {
+    alert("Something went wrong. Please try again.");
 
-    button.disabled = false;
-    button.textContent = "CONFIRM MY ORDER";
+    console.error(error);
 
   }
 
-});
+}
+
+
+// ====================================
+// INITIALIZE WEBSITE
+// ====================================
+
+renderProducts();
+renderCart();
 
 </script>
 
